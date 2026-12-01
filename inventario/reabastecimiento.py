@@ -13,24 +13,22 @@ def _normalizar_producto(producto: dict[str, Any]) -> dict[str, Any]:
     existencia_efectiva = 0 if error_inventario else existencia_actual
     cantidad_sugerida = 2 * existencia_minima - existencia_efectiva
 
-    resultado = {
+    return {
         "codigo": codigo,
         "nombre": nombre,
         "existencia_actual": existencia_actual,
         "existencia_minima": existencia_minima,
         "cantidad_sugerida": cantidad_sugerida,
+        "error_inventario": error_inventario,
     }
-    if error_inventario:
-        resultado["error_inventario"] = True
-    return resultado
 
 
 def listar_productos_a_pedir(productos: list[dict]) -> list[dict]:
     """Devuelve los productos cuya existencia actual está en o bajo la mínima.
 
     Cada elemento de salida conserva codigo, nombre, existencia_actual y
-    existencia_minima; añade cantidad_sugerida y marca error_inventario solo
-    cuando la existencia actual es negativa.
+    existencia_minima; añade cantidad_sugerida y marca error_inventario para
+    indicar existencias negativas.
     """
 
     productos_a_pedir = []
@@ -45,5 +43,5 @@ def listar_productos_a_pedir(productos: list[dict]) -> list[dict]:
 
         productos_a_pedir.append(_normalizar_producto(producto))
 
-    productos_a_pedir.sort(key=lambda item: item["codigo"])
+    productos_a_pedir.sort(key=lambda item: (-item["cantidad_sugerida"], item["codigo"]))
     return productos_a_pedir
