@@ -45,7 +45,7 @@ class NumeradorFacturas:
 
         restantes = self._numero_final - self._siguiente_numero + 1
         aviso = None
-        if self._total_numeros >= 10 and restantes <= self._umbral_aviso:
+        if restantes <= self._umbral_aviso:
             plural = "número" if restantes == 1 else "números"
             aviso = f"Quedan {restantes} {plural} por entregar"
 
