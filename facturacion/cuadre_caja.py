@@ -34,7 +34,7 @@ def _validar_movimiento(movimiento: Movimiento) -> int:
         raise ValueError("El movimiento tiene valor negativo")
 
     if movimiento.tipo not in _MOVIMIENTOS_VALIDOS:
-        raise ValueError(f"Tipo de movimiento desconocido: {movimiento.tipo}")
+        raise ValueError(f"Tipo desconocido de movimiento: {movimiento.tipo}")
 
     if movimiento.medio_pago not in _MEDIOS_VALIDOS:
         raise ValueError(f"Medio de pago desconocido: {movimiento.medio_pago}")
