@@ -5,7 +5,7 @@ import re
 
 def _normalizar_celular(celular: str) -> str:
     texto = celular.strip()
-    texto = re.sub(r"^(?:\+57|57)\s*", "", texto)
+    texto = re.sub(r"^(?:\+57|57)[\s-]*", "", texto)
     texto = re.sub(r"[\s-]", "", texto)
 
     if not texto.isdigit():
